@@ -121,6 +121,7 @@ Fill in `.env`:
 | `SMSGATE_URL` | Keep default `https://api.sms-gate.app/3rdparty/v1` |
 | `SMSGATE_USER` | Username from the phone app's **Home → Cloud Server** card |
 | `SMSGATE_PASS` | Password from the phone app's **Home → Cloud Server** card |
+| `SMSGATE_SIM_NUMBER` | Optional: `1` or `2` to select SIM slot on dual-SIM phones (leave blank for phone default) |
 | `GHL_TOKEN` | Private Integration token (`pit-...`) from GoHighLevel |
 | `GHL_LOCATION_ID` | Sub-account Location ID from GoHighLevel Business Profile |
 | `TEST_SECRET` | Random hex secret used to protect `POST /send?secret=...` |

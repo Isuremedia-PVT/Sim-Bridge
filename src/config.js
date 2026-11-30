@@ -4,6 +4,19 @@ require('dotenv').config({ path: path.resolve(__dirname, '..', '.env') });
 const DEFAULT_SMSGATE_URL = 'https://api.sms-gate.app/3rdparty/v1';
 const DEFAULT_GHL_API_URL = 'https://services.leadconnectorhq.com';
 
+/**
+ * Parses an optional dual-SIM slot selection (`1` or `2`).
+ * Returns null when unset so the device uses its OS default SIM.
+ * @param {string|undefined} value
+ * @returns {1|2|null}
+ */
+function parseSimNumber(value) {
+  const trimmed = String(value ?? '').trim();
+  if (!trimmed) return null;
+  if (trimmed === '1' || trimmed === '2') return Number(trimmed);
+  throw new Error(`Invalid SMSGATE_SIM_NUMBER "${trimmed}": must be 1, 2, or empty`);
+}
+
 const config = {
   port: Number(process.env.PORT) || 3000,
   testSecret: process.env.TEST_SECRET || '',
@@ -16,6 +29,7 @@ const config = {
     baseUrl: (process.env.SMSGATE_URL || DEFAULT_SMSGATE_URL).replace(/\/+$/, ''),
     user: process.env.SMSGATE_USER || '',
     pass: process.env.SMSGATE_PASS || '',
+    simNumber: parseSimNumber(process.env.SMSGATE_SIM_NUMBER),
   },
 
   ghl: {

@@ -18,13 +18,18 @@ function getAuthHeaders() {
  * @returns {Promise<{ status: number, data: any }>}
  */
 function sendSms({ phone, message }) {
+  const payload = {
+    textMessage: { text: message },
+    phoneNumbers: [phone],
+  };
+  if (config.smsGate.simNumber) {
+    payload.simNumber = config.smsGate.simNumber;
+  }
+
   return fetchJson(`${config.smsGate.baseUrl}/messages`, {
     method: 'POST',
     headers: getAuthHeaders(),
-    body: JSON.stringify({
-      textMessage: { text: message },
-      phoneNumbers: [phone],
-    }),
+    body: JSON.stringify(payload),
   });
 }
 
