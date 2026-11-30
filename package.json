@@ -1,0 +1,14 @@
+{
+  "name": "simbridge-test",
+  "version": "1.0.0",
+  "description": "SimBridge Android SMS Gateway bridge for GoHighLevel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "webhooks": "node register-webhooks.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
