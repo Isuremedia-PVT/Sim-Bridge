@@ -76,7 +76,7 @@ async function processInboundReply(body) {
 const router = express.Router();
 
 router.get('/', (_req, res) => {
-  res.send('SimBridge test bridge is running');
+  res.send('SimBridge bridge is running');
 });
 
 // Outbound: GoHighLevel workflow -> SMS Gateway -> Android phone
