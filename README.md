@@ -197,8 +197,7 @@ Wait **~1 minute** for the phone app to sync the webhooks.
 | `/status` | `POST` | Logs `sms:sent`, `sms:delivered`, and `sms:failed` events. |
 
 ### Phone Normalization (`src/phone.js`)
-- Strips spaces and formatting characters.
-- Numbers starting with `0` (e.g., `098765 43210`) are converted to `+919876543210`.
+- Strips spaces and formatting characters while preserving each number's existing country prefix (`+1...`, `+44...`, `+91...`, etc.).
 - Short codes and alphanumeric promo sender IDs (`< 8` digits after stripping, e.g., `AW-AIRTEL-P`) return `null` and skip GoHighLevel lookups.
 
 ---
@@ -222,7 +221,7 @@ Wait **~1 minute** for the phone app to sync the webhooks.
 | Symptom | Cause & Fix |
 | :--- | :--- |
 | `400 {"error":"phone and message required"}` | Check `Phone` and `Message` keys in GHL webhook, or ensure the phone has at least 8 digits. |
-| `failed to parse phone number` | Ensure numbers include country code (`+91...`) or start with `0` (auto-converted to `+91`). |
+| `failed to parse phone number` | Ensure numbers are sent in E.164 format with their country code (e.g. `+1...`, `+91...`). |
 | Message stays `Pending` on `api.sms-gate.app` | Phone went to sleep or lost Wi-Fi. Set Battery to **Unrestricted**, Unrestricted Data ON, keep plugged in, and restart Cloud Server in the app. |
 | Outbound works, but replies don't trigger `/reply` | **RCS chats** are still active on the sender's thread or your SIM. Turn off RCS in Google Messages and deregister via `messages.google.com/disable-chat`. |
 | GHL note works, but `"Android message reply"` tag wasn't added | Restart `npm start` (`Ctrl + C`, then `npm start`) so code changes load, and verify your PIT token includes **Edit Contacts**. |

@@ -1,7 +1,6 @@
 /**
- * Normalizes a phone number into E.164 format.
- * Converts local leading-zero numbers (e.g. `089797 62297`) to `+91...`
- * and filters out short/alphanumeric sender IDs (e.g. `AW-AIRTEL-P`).
+ * Normalizes a phone number into E.164 format while preserving its existing country prefix.
+ * Filters out short codes and alphanumeric sender IDs (e.g. `AW-AIRTEL-P`).
  * @param {unknown} input
  * @returns {string|null}
  */
@@ -10,11 +9,7 @@ function normalizePhone(input) {
   const cleaned = String(input).replace(/[^\d+]/g, '');
   if (!cleaned) return null;
 
-  const normalized = cleaned.startsWith('0')
-    ? `+91${cleaned.slice(1)}`
-    : cleaned.startsWith('+')
-      ? cleaned
-      : `+${cleaned}`;
+  const normalized = cleaned.startsWith('+') ? cleaned : `+${cleaned}`;
 
   // Reject short codes or alphanumeric promo IDs whose stripped digits are < 8 digits.
   const digits = normalized.slice(1);
